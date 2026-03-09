@@ -1,0 +1,42 @@
+ifeq ($(HOSTTYPE),)
+	HOSTTYPE := $(shell uname -m)_$(shell uname -s)
+endif
+
+NAME			= libft_malloc_${HOSTTYPE}.so
+LINK			= libft_malloc.so
+
+CC				= cc
+
+SRCS			= ./srcs/malloc.c \
+				  ./srcs/free.c \
+				  ./srcs/realloc.c
+
+OBJS_DIR		= .objs
+
+OBJS			=	${SRCS:%.c=$(OBJS_DIR)/%.o}
+
+DEPS			= 	${OBJS:.o=.d}
+
+CFLAGS			= -Wall -Wextra -Werror  -MMD -MP -I ./inc
+
+$(OBJS_DIR)/%.o: %.c Makefile
+			@mkdir -p $(dir $@)
+			${CC} ${CFLAGS} -c $< -o $@
+
+${NAME}:	${OBJS}
+			$(CC) -shared $(OBJS) -o $(NAME)
+			ln -sf $(NAME) $(LINK)
+
+-include ${DEPS}
+
+all:		${NAME}
+
+clean:
+			rm -rf ${OBJS_DIR}
+
+fclean:		clean
+			rm -f ${NAME}
+
+re:			fclean all
+
+.PHONY:		all clean fclean re
