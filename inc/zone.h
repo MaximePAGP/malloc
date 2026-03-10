@@ -2,23 +2,29 @@
 #define ZONE_H
 
 #include <stddef.h>
+#include <stdbool.h>
+
+typedef struct s_segment t_segment;
+typedef struct s_block t_block;
 
 typedef struct s_block {
-    size_t size;
-    int is_free;
-    struct s_block *next;
+    size_t          size;
+    bool            is_free;
+    t_segment       *segment_link;
+    struct s_block  *next;
 } t_block;
 
 typedef struct s_segment {
-    void *buffer;
-    t_block *blocks;
-    size_t total_size;
+    void            *buffer;
+    t_block         *blocks;
+    t_segment        *next;
+    size_t           total_size;
 } t_segment;
 
 typedef struct s_zone {
-    t_segment tiny;
-    t_segment small;
-    t_segment large;
+    t_segment       *tiny;
+    t_segment       *small;
+    t_segment       *large;
 } t_zone;
 
 #endif
