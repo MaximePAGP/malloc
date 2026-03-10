@@ -9,7 +9,6 @@ CC				= cc
 
 SRCS			= ./srcs/malloc.c \
 				  ./srcs/free.c \
-				  ./srcs/realloc.c
 
 OBJS_DIR		= .objs
 
