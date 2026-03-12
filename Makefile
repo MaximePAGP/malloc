@@ -16,7 +16,7 @@ OBJS			=	${SRCS:%.c=$(OBJS_DIR)/%.o}
 
 DEPS			= 	${OBJS:.o=.d}
 
-CFLAGS			= -Wall -Wextra -Werror  -MMD -MP -I ./inc
+CFLAGS			= -Wall -Wextra -Werror -fPIC -MMD -MP -I ./inc
 
 $(OBJS_DIR)/%.o: %.c Makefile
 			@mkdir -p $(dir $@)
