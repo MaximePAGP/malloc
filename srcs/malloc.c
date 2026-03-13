@@ -9,8 +9,24 @@
 
 static t_zone zone = {0};
 
-static  void    create_segment(size_t size) {
+static t_segment *get_last_segment(t_segment *target_type) {
+    if (!target_type)
+        return (NULL);
 
+    while (target_type->next)
+        target_type = target_type->next;
+
+    return (target_type);
+}
+
+static  void    add_new_segment(size_t size, e_sizes types) {
+    if (types == tiny) {
+        t_segment *last = get_last_segment(zone.tiny);
+    
+
+    } else if (types == tiny) {
+        t_segment *last = get_last_segment(zone.small);
+    }
 }
 
 
@@ -18,7 +34,7 @@ static  void    *manage_tiny(size_t size) {
     void *ptr = NULL;
 
     if (!zone.tiny || zone.tiny->total_size >= size) {
-        create_segment(size * 100);
+        add_new_segment(size * 100, tiny);
     }
     return (ptr);
 }
