@@ -7,8 +7,12 @@ LINK			= libft_malloc.so
 
 CC				= cc
 
-SRCS			= ./srcs/malloc.c \
-				  ./srcs/free.c \
+SRCS			= 	./srcs/malloc.c \
+				  	./srcs/free.c \
+					./srcs/realloc.c \
+					./srcs/segment.c \
+					./srcs/zone.c \
+					./srcs/show_alloc_mem.c \
 
 OBJS_DIR		= .objs
 

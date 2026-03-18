@@ -27,4 +27,6 @@ typedef struct s_zone {
     t_segment       *large;
 } t_zone;
 
+extern t_zone zone;
+
 #endif
