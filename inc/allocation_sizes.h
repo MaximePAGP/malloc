@@ -9,9 +9,9 @@
         #define SMALL  512
     #endif
 
-    #define IS_TINY(size) ((size) > 0 && (size) <= TINY_MAX)
-    #define IS_SMALL(size) ((size) > TINY_MAX && (size) <= SMALL_MAX)
-    #define IS_LARGE(size) ((size) > SMALL_MAX)
+    #define IS_TINY(size) ((size) > 0 && (size) <= TINY)
+    #define IS_SMALL(size) ((size) > TINY && (size) <= SMALL)
+    #define IS_LARGE(size) ((size) > SMALL)
 
 
     typedef enum {

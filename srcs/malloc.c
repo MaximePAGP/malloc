@@ -40,10 +40,10 @@ static  void    *manage_tiny(size_t size) {
 }
 
 void    *malloc(size_t size) {
-    if (size <= TINY) {
+    if (IS_TINY(size)) {
         write(1, "tiny" ,5);
        return (manage_tiny(size));
-    } else if (size <= SMALL) {
+    } else if (IS_LARGE(size)) {
         write(1, "small" ,6);
         // preallocate one sement of large
     } else {
