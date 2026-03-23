@@ -9,7 +9,7 @@ typedef struct s_block t_block;
 
 typedef struct s_block {
     size_t          size;
-    bool            is_free;
+    bool            is_used;
     t_segment       *segment_link;
     struct s_block  *next;
 } t_block;
@@ -18,7 +18,6 @@ typedef struct s_segment {
     void            *buffer;
     t_block         *blocks;
     t_segment        *next;
-    size_t           total_size;
 } t_segment;
 
 typedef struct s_zone {

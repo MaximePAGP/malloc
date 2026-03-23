@@ -3,6 +3,6 @@
 #include <stdint.h>
 
 int main(void) {
-    char *test = malloc(513);
+    char *test = malloc(25);
     return 0;
 }
