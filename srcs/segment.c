@@ -10,7 +10,6 @@ t_zone *get_zone(void);
 
 t_segment   *create_new_segment(size_t size) {
     t_segment   *seg = NULL;
-    t_block     *block = (t_block *)seg->buffer;
     int         page_size = getpagesize();
     size_t      seg_size = (IS_LARGE(size) ? size : (size * 100));
     size_t      total_size = (sizeof(t_segment) + seg_size);
@@ -23,9 +22,17 @@ t_segment   *create_new_segment(size_t size) {
     if (seg == MAP_FAILED)
         return (NULL);
     
+    seg->buffer = (void *)(seg + 1);
+
+    t_block *block = (t_block *)seg->buffer;
+    
+    block->size = seg_size;
+    block->is_used = false;
+    block->next = NULL;
+    block->segment_link = seg;
+
+    seg->blocks = block;
     seg->next = NULL;
-    seg->blocks = block; 
-    seg->buffer = (seg + 1);
     
     return (seg);
 }

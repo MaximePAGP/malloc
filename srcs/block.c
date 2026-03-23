@@ -17,6 +17,8 @@ bool    can_fill(t_block *block, size_t size) {
 }
 
 void    split_block(t_block *block, size_t size) {
+    if (!block)
+        return;
     t_block *new_block = (t_block *)((void *)(block + 1) + size);
 
     new_block->size = (block->size - size - sizeof(t_block));
