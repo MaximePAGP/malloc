@@ -45,9 +45,23 @@ t_block *get_unused_block(t_segment *segment) {
         segment = segment->next;
     }
 
-    return (block);
+    return (NULL);
 }
 
+
+t_block *find_valid_block(t_segment *segment, size_t size) {
+    if (!segment)
+        return NULL;
+    t_block *block = segment->blocks;
+    
+    while (block) {
+        if (can_fill(block, size))
+            return (block);
+        block = block->next;        
+    }
+
+    return (NULL);
+}
 
 
 // bool    is_valid_block(void *ptr) {

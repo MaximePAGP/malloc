@@ -1,5 +1,44 @@
+#include "../inc/zone.h"
+#include "../inc/allocation_sizes.h"
+
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/mman.h>
+#include <stdio.h>
 
 
 void    show_alloc_mem(void) {
 
+}
+
+
+void    print_segment_informations(t_segment *seg) {
+    char        *segment_sep = "====================\n";
+    t_segment   *tmp = seg;
+    size_t      i = 0;
+
+    while (tmp) {
+        size_t  mem_used = 0;
+        size_t  mem_unused = 0;
+
+        printf(segment_sep);
+        printf("Segment %ld\n", i);
+        t_block *block = tmp->blocks;
+
+        size_t x = 0;
+        while (block) {
+            x ++;
+            if (!block->is_used)
+                mem_unused += block->size;
+            if (block->is_used)
+                mem_used += block->size;
+            block = block->next;
+        }
+        printf("Have %ld blocks \n\
+            bytes usable %ld\n\
+            bytes used %ld\n", x, mem_unused, mem_used);
+        printf(segment_sep);
+        i ++;
+        tmp = tmp->next;
+    }
 }

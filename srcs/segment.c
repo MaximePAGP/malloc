@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/mman.h>
+#include <stdio.h>
 
 t_zone *get_zone(void);
 
@@ -22,6 +23,8 @@ t_segment   *create_new_segment(size_t size) {
     if (seg == MAP_FAILED)
         return (NULL);
     
+    printf("New segment!\n");
+
     seg->buffer = (void *)(seg + 1);
 
     t_block *block = (t_block *)seg->buffer;
