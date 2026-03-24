@@ -21,7 +21,7 @@ void    print_segment_informations(t_segment *seg) {
         size_t  mem_used = 0;
         size_t  mem_unused = 0;
 
-        printf(segment_sep);
+        printf("%s", segment_sep);
         printf("Segment %ld\n", i);
         t_block *block = tmp->blocks;
 
@@ -37,7 +37,7 @@ void    print_segment_informations(t_segment *seg) {
         printf("Have %ld blocks \n\
             bytes usable %ld\n\
             bytes used %ld\n", x, mem_unused, mem_used);
-        printf(segment_sep);
+        printf("%s", segment_sep);
         i ++;
         tmp = tmp->next;
     }

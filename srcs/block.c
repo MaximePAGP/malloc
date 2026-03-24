@@ -26,7 +26,7 @@ void    split_block(t_block *block, size_t size) {
     new_block->segment_link = block->segment_link;
     new_block->next = block->next;
 
-    block->size = size;
+    block->size = (size - sizeof(t_block));
     block->is_used = true;
     block->next = new_block;
 }
@@ -52,14 +52,17 @@ t_block *get_unused_block(t_segment *segment) {
 t_block *find_valid_block(t_segment *segment, size_t size) {
     if (!segment)
         return NULL;
-    t_block *block = segment->blocks;
-    
-    while (block) {
-        if (can_fill(block, size))
-            return (block);
-        block = block->next;        
-    }
 
+    t_segment *tmp = segment;
+    while (tmp) {
+        t_block *block = tmp->blocks;
+        while (block) {
+            if (!block->is_used && block->size >= size)
+                return block;
+            block = block->next;
+        }
+        tmp = tmp->next;
+    }
     return (NULL);
 }
 

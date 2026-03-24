@@ -6,7 +6,7 @@
 #include <unistd.h>
 
 t_zone *get_zone(void);
-void    *add_new_segment(size_t size);
+void    *add_new_segment(size_t type, size_t size);
 t_block *get_unused_block(t_segment *segment);
 void    split_block(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
@@ -20,7 +20,7 @@ static  void    *manage_tiny(size_t size) {
     block = find_valid_block(zone->tiny, TINY);
 
     if (!zone->tiny || !block) {
-        t_segment  *new_segment = add_new_segment(TINY);
+        t_segment  *new_segment = add_new_segment(TINY, size);
         block = get_unused_block(new_segment);
     }
 
