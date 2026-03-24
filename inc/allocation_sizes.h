@@ -9,10 +9,6 @@
         #define SMALL  512
     #endif
 
-    #ifndef NB_BLOCKS
-        #define NB_BLOCKS  50
-    #endif
-
     #define IS_TINY(size) ((size) > 0 && (size) <= TINY)
     #define IS_SMALL(size) ((size) > TINY && (size) <= SMALL)
     #define IS_LARGE(size) ((size) > SMALL)

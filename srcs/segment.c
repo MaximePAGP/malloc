@@ -9,10 +9,10 @@
 t_zone *get_zone(void);
 
 
-t_segment   *create_new_segment(size_t type, size_t size) {
+t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
     int         page_size = getpagesize();
-    size_t      seg_size = (((type + sizeof(t_block)) * NB_BLOCKS) + sizeof(t_segment));
+    size_t      seg_size = (((type + sizeof(t_block)) * 25) + sizeof(t_segment));
     size_t      rounds_size = (((seg_size + page_size - 1) / page_size) * page_size);
 
     seg = mmap(NULL, rounds_size,
@@ -28,7 +28,7 @@ t_segment   *create_new_segment(size_t type, size_t size) {
 
     t_block *block = (t_block *)seg->buffer;
     
-    block->size = size;
+    block->size = (rounds_size - sizeof(t_segment) - sizeof(t_block));
     block->is_used = false;
     block->next = NULL;
     block->segment_link = seg;
@@ -39,12 +39,12 @@ t_segment   *create_new_segment(size_t type, size_t size) {
     return (seg);
 }
 
-void    *add_new_segment(size_t type, size_t size) {
+void    add_new_segment(size_t type) {
     t_zone      *zone = get_zone();
-    t_segment   *new_seg = create_new_segment(type, size);
+    t_segment   *new_seg = create_new_segment(type);
     
     if (!new_seg)
-        return (NULL);
+        return;
 
     if (IS_TINY(type)) {
         new_seg->next = zone->tiny;
@@ -56,6 +56,4 @@ void    *add_new_segment(size_t type, size_t size) {
         new_seg->next = zone->large;
         zone->large = new_seg;   
     }
-
-    return (new_seg->buffer);
 }

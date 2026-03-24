@@ -17,7 +17,7 @@ typedef struct s_block {
 typedef struct s_segment {
     void            *buffer;
     t_block         *blocks;
-    t_segment        *next;
+    t_segment       *next;
 } t_segment;
 
 typedef struct s_zone {
