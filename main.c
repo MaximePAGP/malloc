@@ -3,6 +3,16 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
+
+void    print_ptr_is_aligned(void *ptr) {
+    int     aligned = ((uintptr_t)ptr % 16) == 0;
+
+    if (aligned == 0) {
+        printf("%p is not aligned\n", ptr);
+    }
+}
+
 
 
 void test_tiny(void) {
@@ -17,6 +27,7 @@ void test_tiny(void) {
     int i = 1;
     while (i < 150) {
         char *test3 = malloc(64 * sizeof(char));
+        print_ptr_is_aligned(test3);
         i++;
     }
 

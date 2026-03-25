@@ -11,7 +11,6 @@ t_block *get_unused_block(t_segment *segment);
 void    add_new_segment(size_t type);
 void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
-void    print_ptr_is_aligned(void *ptr);
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
 void    *align_mem(void *ptr);
@@ -46,7 +45,7 @@ void    *malloc(size_t size) {
     if (IS_TINY(aligned_size)) {
         void *result = manage_tiny(aligned_size);
         // print_segment_informations(get_zone()->tiny);
-        print_ptr_is_aligned(result);
+        // print_ptr_is_aligned(result);
        return (result);
     } else if (IS_LARGE(aligned_size)) {
         // write(1, "small" ,6);

@@ -11,16 +11,6 @@ void    show_alloc_mem(void) {
 
 }
 
-void    print_ptr_is_aligned(void *ptr) {
-    char    buf[64];
-    int     aligned = ((uintptr_t)ptr % 16) == 0;
-
-    buf[0] = aligned ? '1' : '0';
-    buf[1] = '\n';
-    write(1, buf, 2);
-}
-
-
 
 void    print_segment_informations(t_segment *seg) {
     char        *segment_sep = "====================\n";
