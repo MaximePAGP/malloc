@@ -12,7 +12,7 @@ typedef struct s_block {
     bool            is_used;
     t_segment       *segment_link;
     struct s_block  *next;
-} t_block;
+} __attribute__((aligned(16))) t_block;
 
 typedef struct s_segment {
     void            *buffer;

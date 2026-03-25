@@ -5,9 +5,10 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include <stdio.h>
+#include <stdint.h>
 
 t_zone *get_zone(void);
-
+void    *align_mem(void *ptr);
 
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
@@ -22,13 +23,13 @@ t_segment   *create_new_segment(size_t type) {
     if (seg == MAP_FAILED)
         return (NULL);
     
-    printf("New segment!\n");
+    // printf("New segment!\n");
 
-    seg->buffer = (void *)(seg + 1);
+    seg->buffer = align_mem((void *)(seg + 1));
 
     t_block *block = (t_block *)seg->buffer;
     
-    block->size = (rounds_size - sizeof(t_segment) - sizeof(t_block));
+    block->size = (rounds_size - ((uintptr_t)seg->buffer - (uintptr_t)seg) - sizeof(t_block));
     block->is_used = false;
     block->next = NULL;
     block->segment_link = seg;

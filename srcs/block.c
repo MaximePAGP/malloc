@@ -8,18 +8,18 @@
 t_zone *get_zone(void);
 
 
-bool    can_fill(t_block *block, size_t size) {
-    if (!block)
-        return (false);
-    if (block->size >= size && !can_split(block, size))
-        return (true);
-    return (false);
-}
-
 bool    can_split(t_block *block, size_t size) {
     if (!block)
         return (false);
     if (block->size >= (size + sizeof(t_block) + 1))
+        return (true);
+    return (false);
+}
+
+bool    can_fill(t_block *block, size_t size) {
+    if (!block)
+        return (false);
+    if (block->size >= size && !can_split(block, size))
         return (true);
     return (false);
 }
@@ -74,14 +74,3 @@ t_block *find_valid_block(t_segment *segment, size_t size) {
     return (NULL);
 }
 
-
-// bool    is_valid_block(void *ptr) {
-//     t_block *block = get_block();
-
-//     while (block) {
-//         if ((void *)(block + 1) == ptr)
-//             return (true);
-//         block = block->next;
-//     }
-//     return (false);
-// }
