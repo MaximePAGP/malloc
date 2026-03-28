@@ -8,6 +8,7 @@
 t_zone *get_zone(void);
 t_block *find_valid_block(t_segment *segment, size_t size);
 t_block *get_unused_block(t_segment *segment);
+size_t  align_size(size_t size);
 void    add_new_segment(size_t type);
 void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
@@ -78,9 +79,10 @@ static  void    *manage_large(size_t size)
     return (block + 1);
 }
 
+
 void    *malloc(size_t size) {
     void    *result = NULL;
-    size_t  aligned_size = ((size + 15) & ~15);
+    size_t  aligned_size = align_size(size);
 
     if (IS_TINY(size)) {
         result = manage_tiny(aligned_size);
