@@ -13,7 +13,7 @@ void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
-void    *align_mem(void *ptr);
+void    *align_address(void *ptr);
 
 static  void    *manage_tiny(size_t size) {
     t_block *block = NULL;

@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 t_zone *get_zone(void);
-void    *align_mem(void *ptr);
+void    *align_address(void *ptr);
 
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
@@ -25,7 +25,7 @@ t_segment   *create_new_segment(size_t type) {
     
     // printf("New segment!\n");
 
-    seg->buffer = align_mem((void *)(seg + 1));
+    seg->buffer = align_address((void *)(seg + 1));
 
     t_block *block = (t_block *)seg->buffer;
     
