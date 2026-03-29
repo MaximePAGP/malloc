@@ -35,7 +35,7 @@ void test_tiny(void) {
     strcpy(test1, "hello");
     strcpy(test2, "world");
     
-    // printf("%s %s\n", test1, test2);
+    printf("%s %s\n", test1, test2);
 }
 
 void test_small(void) {
@@ -58,7 +58,7 @@ void test_small(void) {
     strcpy(test1, "hello");
     strcpy(test2, "world");
     
-    // printf("%s %s\n", test1, test2);
+    printf("%s %s\n", test1, test2);
 }
 
 void test_large(void) {
@@ -85,8 +85,8 @@ void test_large(void) {
 
 
 int main(void) {
-    // test_tiny();
-    // test_small();
+    test_tiny();
+    test_small();
     test_large();
     return 0;
 }

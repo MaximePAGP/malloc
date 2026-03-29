@@ -32,6 +32,7 @@ t_segment   *create_new_segment(size_t type) {
     block->size = (rounds_size - ((uintptr_t)seg->buffer - (uintptr_t)seg) - sizeof(t_block));
     block->is_used = false;
     block->next = NULL;
+    block->prev = NULL;
     block->segment_link = seg;
 
     seg->blocks = block;
@@ -49,15 +50,21 @@ void    add_new_segment(size_t type) {
 
     if (IS_TINY(type)) {
         new_seg->next = zone->tiny;
+        new_seg->prev = NULL;
+        if (new_seg->next)
+            new_seg->next->prev = new_seg;
         zone->tiny = new_seg;
     } else if (IS_SMALL(type)) {
         new_seg->next = zone->small;
+        new_seg->prev = NULL;
+        if (new_seg->next)
+            new_seg->next->prev = new_seg;
         zone->small = new_seg;
     }
 }
 
 
-t_segment *create_large_segment(size_t size) {
+t_segment   *create_large_segment(size_t size) {
     t_segment   *seg;
     size_t      extra_size = 16;
     size_t      total_size = (sizeof(t_segment) + sizeof(t_block) + size + extra_size);
@@ -68,20 +75,23 @@ t_segment *create_large_segment(size_t size) {
         -1, 0);
 
     if (seg == MAP_FAILED)
-        return NULL;
+        return (NULL);
 
     void *ptr = (void *)(seg + 1);
     ptr = align_address(ptr);
 
     t_block *block = (t_block *)ptr;
 
-    block->size = size;
+    block->size = (total_size - ((uintptr_t)block - (uintptr_t)seg) - sizeof(t_block));
+
     block->is_used = false;
     block->next = NULL;
+    block->prev = NULL;
     block->segment_link = seg;
 
     seg->blocks = block;
     seg->next = NULL;
-
+    seg->prev = NULL;
+    
     return (seg);
 }

@@ -34,6 +34,9 @@ void    split_block(t_block *block, size_t size) {
     new_block->is_used = false;
     new_block->segment_link = block->segment_link;
     new_block->next = block->next;
+    new_block->prev = block;
+    if (new_block->next)
+        new_block->next->prev = new_block;
 
     block->size = size;
     block->next = new_block;

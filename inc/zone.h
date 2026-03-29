@@ -12,12 +12,14 @@ typedef struct s_block {
     bool            is_used;
     t_segment       *segment_link;
     struct s_block  *next;
+    struct s_block  *prev;
 } __attribute__((aligned(16))) t_block;
 
 typedef struct s_segment {
     void            *buffer;
     t_block         *blocks;
     t_segment       *next;
+    t_segment       *prev;
 } t_segment;
 
 typedef struct s_zone {

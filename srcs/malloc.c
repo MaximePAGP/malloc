@@ -67,15 +67,19 @@ static  void    *manage_small(size_t size) {
 }
 
 
-static  void    *manage_large(size_t size)
-{
+static  void    *manage_large(size_t size) {
     t_zone      *zone = get_zone();
     t_segment   *seg = create_large_segment(size);
 
     if (!seg)
-        return NULL;
+        return (NULL);
 
     seg->next = zone->large;
+    seg->prev = NULL;
+
+    if (zone->large)
+        zone->large->prev = seg;
+
     zone->large = seg;
 
     t_block *block = seg->blocks;
@@ -89,15 +93,15 @@ void    *malloc(size_t size) {
     void    *result = NULL;
     size_t  aligned_size = align_size(size);
 
-    if (IS_TINY(size)) {
+    if (IS_TINY(aligned_size)) {
         result = manage_tiny(aligned_size);
         // print_segment_informations(get_zone()->tiny);
        return (result);
-    } else if (IS_SMALL(size)) {
+    } else if (IS_SMALL(aligned_size)) {
         result = manage_small(aligned_size);
         // print_segment_informations(get_zone()->small);
        return (result);
-    } else if (IS_LARGE(size)) {
+    } else if (IS_LARGE(aligned_size)) {
         result = manage_large(aligned_size);
         //print_segment_informations(get_zone()->large);
        return (result);
