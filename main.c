@@ -21,13 +21,14 @@ void test_tiny(void) {
     char *test3 = malloc(64 * sizeof(char));
 
     
-    if (test1 == NULL || test2 == NULL) {
+    if (!test1 || !test2 || !test3) {
         return;
     }
     int i = 1;
     while (i < 150) {
         char *test3 = malloc(64 * sizeof(char));
-        print_ptr_is_aligned(test3);
+        if (test3)
+            print_ptr_is_aligned(test3);
         i++;
     }
 
@@ -43,13 +44,14 @@ void test_small(void) {
     char *test3 = malloc(500 * sizeof(char));
 
     
-    if (test1 == NULL || test2 == NULL) {
+    if (!test1 || !test2) {
         return;
     }
     int i = 1;
     while (i < 150) {
         char *test3 = malloc(500 * sizeof(char));
-        print_ptr_is_aligned(test3);
+        if (test3)
+            print_ptr_is_aligned(test3);
         i++;
     }
 
@@ -59,9 +61,32 @@ void test_small(void) {
     // printf("%s %s\n", test1, test2);
 }
 
+void test_large(void) {
+    char *test1 = malloc(1024 * sizeof(char));
+    char *test2 = malloc(1024 * sizeof(char));
+    char *test3 = malloc(1024 * sizeof(char));
+
+    if (!test1 || !test2 || !test3) {
+        return;
+    }
+    
+    int i = 0;
+    while (i < 1024) {
+        test1[i] = 'a';
+        test2[i] = 'b';
+        test3[i] = 'c';
+        i++;
+    }
+    test1[1023] = '\0';
+    test2[1023] = '\0';
+    test3[1023] = '\0';
+    printf("%s\n %s\n %s\n", test1, test2, test3);
+}
+
 
 int main(void) {
-    test_tiny();
-    test_small();
+    // test_tiny();
+    // test_small();
+    test_large();
     return 0;
 }

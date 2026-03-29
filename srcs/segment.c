@@ -53,8 +53,35 @@ void    add_new_segment(size_t type) {
     } else if (IS_SMALL(type)) {
         new_seg->next = zone->small;
         zone->small = new_seg;
-    } else if (IS_LARGE(type)) {
-        new_seg->next = zone->large;
-        zone->large = new_seg;   
     }
+}
+
+
+t_segment *create_large_segment(size_t size) {
+    t_segment   *seg;
+    size_t      extra_size = 16;
+    size_t      total_size = (sizeof(t_segment) + sizeof(t_block) + size + extra_size);
+
+    seg = mmap(NULL, total_size,
+        PROT_READ | PROT_WRITE,
+        MAP_ANONYMOUS | MAP_PRIVATE,
+        -1, 0);
+
+    if (seg == MAP_FAILED)
+        return NULL;
+
+    void *ptr = (void *)(seg + 1);
+    ptr = align_address(ptr);
+
+    t_block *block = (t_block *)ptr;
+
+    block->size = size;
+    block->is_used = false;
+    block->next = NULL;
+    block->segment_link = seg;
+
+    seg->blocks = block;
+    seg->next = NULL;
+
+    return (seg);
 }

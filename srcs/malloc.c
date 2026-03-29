@@ -5,16 +5,21 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-t_zone *get_zone(void);
-t_block *find_valid_block(t_segment *segment, size_t size);
-t_block *get_unused_block(t_segment *segment);
+t_zone      *get_zone(void);
+t_block     *find_valid_block(t_segment *segment, size_t size);
+t_block     *get_unused_block(t_segment *segment);
+t_segment   *create_large_segment(size_t size);
+
 size_t  align_size(size_t size);
+
 void    add_new_segment(size_t type);
 void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
+void    *align_address(void *ptr);
+
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
-void    *align_address(void *ptr);
+
 
 static  void    *manage_tiny(size_t size) {
     t_block *block = NULL;
@@ -65,7 +70,7 @@ static  void    *manage_small(size_t size) {
 static  void    *manage_large(size_t size)
 {
     t_zone      *zone = get_zone();
-    t_segment   *seg = create_new_segment(size);
+    t_segment   *seg = create_large_segment(size);
 
     if (!seg)
         return NULL;
@@ -93,7 +98,7 @@ void    *malloc(size_t size) {
         // print_segment_informations(get_zone()->small);
        return (result);
     } else if (IS_LARGE(size)) {
-        result = manage_large(size);
+        result = manage_large(aligned_size);
         //print_segment_informations(get_zone()->large);
        return (result);
     }
