@@ -23,9 +23,10 @@ t_segment   *create_new_segment(size_t type) {
     if (seg == MAP_FAILED)
         return (NULL);
     
-    // printf("New segment!\n");
+    printf("New segment! %zu\n", rounds_size);
 
     seg->buffer = align_address((void *)(seg + 1));
+    seg->size = rounds_size;
 
     t_block *block = (t_block *)seg->buffer;
     

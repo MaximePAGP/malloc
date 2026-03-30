@@ -26,22 +26,43 @@ static    void    merge_block(t_block *block) {
         if (block->next)
             block->next->prev = block->prev;
     }
+
+    block->is_used = false;
 }
 
-#include <stdio.h>
+
+static  void    remove_segment_on_last_block(t_block *block) {
+    t_segment   *segment = block->segment_link;
+    t_block     *current_block = segment->blocks;
+    size_t      i = 0;
+
+    while (current_block) {
+        i++;
+        current_block = current_block->next;
+    }
+
+    if (i != 1) return;
+
+    if (segment->next)
+        segment->next->prev = segment->prev;
+    if (segment->prev)
+        segment->prev->next = segment->next;
+    if (!segment->prev && !segment->next)
+        get_zone()->tiny = NULL;
+
+    printf("Segment removed! %zu\n", segment->size);
+    munmap(segment, segment->size);
+}
 void    free(void *ptr) {
     if (!ptr) return;
 
     t_block *block = ((t_block *)ptr - 1);
 
     if (!IS_LARGE(block->size)) {
-
         merge_block(block);
-
-        block->is_used = false;
-
+        remove_segment_on_last_block(block);
         return;
     }
 
-    (void)ptr;
+    remove_large_segment(block);
 }

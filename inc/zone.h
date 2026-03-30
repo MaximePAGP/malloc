@@ -20,6 +20,7 @@ typedef struct s_segment {
     t_block         *blocks;
     t_segment       *next;
     t_segment       *prev;
+    size_t          size;
 } t_segment;
 
 typedef struct s_zone {
