@@ -69,7 +69,7 @@ t_block *find_valid_block(t_segment *segment, size_t size) {
         t_block *block = tmp->blocks;
         while (block) {
             if (!block->is_used && (can_fill(block, size) || can_split(block, size)))
-                return block;
+                return (block);
             block = block->next;
         }
         tmp = tmp->next;

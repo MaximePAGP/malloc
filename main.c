@@ -84,9 +84,31 @@ void test_large(void) {
 }
 
 
+void    test_free(void) {
+    char *test1 = malloc(64 * sizeof(char));
+    char *test2 = malloc(64 * sizeof(char));
+    char *test3 = malloc(64 * sizeof(char));
+
+    
+    if (!test1 || !test2 || !test3) {
+        return;
+    }
+    
+    strcpy(test1, "hello");
+    strcpy(test2, "world");
+    
+    printf("%s %s\n", test1, test2);
+
+    free(test1);
+    free(test2);
+    free(test3);
+}
+
+
 int main(void) {
-    test_tiny();
-    test_small();
-    test_large();
+    // test_tiny();
+    // test_small();
+    // test_large();
+    test_free();
     return 0;
 }
