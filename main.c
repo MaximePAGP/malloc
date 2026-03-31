@@ -85,8 +85,8 @@ void test_large(void) {
 
 
 void    test_free(void) {
-    char *test1 = malloc(64 * sizeof(char));
-    char *test2 = malloc(64 * sizeof(char));
+    char *test1 = malloc(10 * sizeof(char));
+    // char *test2 = malloc(64 * sizeof(char));
 
     // char *test2 = malloc(64 * sizeof(char));
     // char *test3 = malloc(64 * sizeof(char));
@@ -102,7 +102,7 @@ void    test_free(void) {
     // printf("%s %s\n", test1, test2);
 
     // free(test1);
-    free(test2);
+    // free(test2);
     free(test1);
 }
 

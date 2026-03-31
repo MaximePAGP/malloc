@@ -1,6 +1,8 @@
 #ifndef ZONE_H
 #define ZONE_H
 
+#include "allocation_sizes.h"
+
 #include <stddef.h>
 #include <stdbool.h>
 
@@ -21,6 +23,7 @@ typedef struct s_segment {
     t_segment       *next;
     t_segment       *prev;
     size_t          size;
+    e_sizes         type;
 } t_segment;
 
 typedef struct s_zone {

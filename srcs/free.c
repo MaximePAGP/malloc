@@ -1,10 +1,8 @@
 #include "../inc/zone.h"
 #include "../inc/allocation_sizes.h"
-// The free() function deallocates the memory allocation pointed to by ptr. If ptr
-// is a NULL pointer, no operation is performed.
 
-// If there is an error, the malloc() and realloc() functions return a NULL pointer.
-
+#include <sys/mman.h>
+#include <stdio.h>
 
 t_zone      *get_zone(void);
 
@@ -25,6 +23,7 @@ static    void    merge_block(t_block *block) {
         block->prev->next = block->next;
         if (block->next)
             block->next->prev = block->prev;
+        // block = block->prev;
     }
 
     block->is_used = false;
@@ -47,18 +46,53 @@ static  void    remove_segment_on_last_block(t_block *block) {
         segment->next->prev = segment->prev;
     if (segment->prev)
         segment->prev->next = segment->next;
-    if (!segment->prev && !segment->next)
-        get_zone()->tiny = NULL;
+
+    if (segment->type == 0) {
+        if (!segment->prev && segment->next)
+            get_zone()->tiny = segment->next;
+        if (!segment->prev && !segment->next)
+            get_zone()->tiny = NULL;
+    } else if (segment->type == 1) {
+        if (!segment->prev && segment->next)
+            get_zone()->small = segment->next;
+        if (!segment->prev && !segment->next)
+            get_zone()->small = NULL;
+    }
 
     printf("Segment removed! %zu\n", segment->size);
     munmap(segment, segment->size);
 }
+
+
+
+static  void    remove_large_segment(t_block *block) {
+    t_segment   *segment = block->segment_link;
+
+
+    if (segment->next)
+        segment->next->prev = segment->prev;
+
+    if (segment->prev)
+        segment->prev->next = segment->next;
+
+    if (!segment->prev && segment->next)
+        get_zone()->large = segment->next;
+
+    if (!segment->prev && !segment->next)
+        get_zone()->large = NULL;
+
+    printf("Segment removed! %zu\n", segment->size);
+    munmap(segment, segment->size);
+}
+
+
 void    free(void *ptr) {
     if (!ptr) return;
 
-    t_block *block = ((t_block *)ptr - 1);
+    t_block     *block = ((t_block *)ptr - 1);
+    t_segment   *segment = block->segment_link;
 
-    if (!IS_LARGE(block->size)) {
+    if (segment->type != 2) {
         merge_block(block);
         remove_segment_on_last_block(block);
         return;
