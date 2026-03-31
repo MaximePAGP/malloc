@@ -101,9 +101,9 @@ void    test_free(void) {
     
     // printf("%s %s\n", test1, test2);
 
-    // free(test1);
-    // free(test2);
     free(test1);
+    // free(test2);
+    // free(test1);
 }
 
 

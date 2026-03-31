@@ -3,9 +3,10 @@
 
 #include <sys/mman.h>
 #include <stdio.h>
+#include <unistd.h>
 
 t_zone      *get_zone(void);
-
+void        ft_putnbr_fd(int n, int fd);
 
 static    void    merge_block(t_block *block) {
     if (!block)
@@ -47,19 +48,24 @@ static  void    remove_segment_on_last_block(t_block *block) {
     if (segment->prev)
         segment->prev->next = segment->next;
 
-    if (segment->type == 0) {
+    if (segment->type == tiny) {
         if (!segment->prev && segment->next)
             get_zone()->tiny = segment->next;
         if (!segment->prev && !segment->next)
             get_zone()->tiny = NULL;
-    } else if (segment->type == 1) {
+    } else if (segment->type == tiny) {
         if (!segment->prev && segment->next)
             get_zone()->small = segment->next;
         if (!segment->prev && !segment->next)
             get_zone()->small = NULL;
     }
 
-    printf("Segment removed! %zu\n", segment->size);
+    write(1, "Segment removed ", 17);
+    if (segment->type == tiny) write(1, "tiny ", 6);
+    if (segment->type == small) write(1, "small ", 7);
+    ft_putnbr_fd(segment->size, 1);
+    write(1, "\n", 1);
+
     munmap(segment, segment->size);
 }
 
@@ -81,7 +87,10 @@ static  void    remove_large_segment(t_block *block) {
     if (!segment->prev && !segment->next)
         get_zone()->large = NULL;
 
-    printf("Segment removed! %zu\n", segment->size);
+    write(1, "Segment removed!", 17);
+    ft_putnbr_fd(segment->size, 1);
+    write(1, "\n", 1);
+    
     munmap(segment, segment->size);
 }
 
@@ -91,7 +100,6 @@ void    free(void *ptr) {
 
     t_block     *block = ((t_block *)ptr - 1);
     t_segment   *segment = block->segment_link;
-
     if (segment->type != 2) {
         merge_block(block);
         remove_segment_on_last_block(block);

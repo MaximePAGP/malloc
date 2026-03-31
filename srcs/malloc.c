@@ -26,7 +26,6 @@ static  void    *manage_tiny(size_t size) {
     t_zone  *zone = get_zone();
 
     block = find_valid_block(zone->tiny, size);
-
     if (!zone->tiny || !block) {
         add_new_segment(TINY);
         block = get_unused_block(get_zone()->tiny);
@@ -92,7 +91,7 @@ static  void    *manage_large(size_t size) {
 void    *malloc(size_t size) {
     void    *result = NULL;
     size_t  aligned_size = align_size(size);
-
+    
     if (IS_TINY(aligned_size)) {
         result = manage_tiny(aligned_size);
         // print_segment_informations(get_zone()->tiny);

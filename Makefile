@@ -14,7 +14,8 @@ SRCS			= 	./srcs/malloc.c \
 					./srcs/zone.c \
 					./srcs/block.c \
 					./srcs/show_alloc_mem.c \
-					./srcs/align_address.c
+					./srcs/align_address.c \
+					./srcs/ft_putnbr.c \
 
 OBJS_DIR		= .objs
 

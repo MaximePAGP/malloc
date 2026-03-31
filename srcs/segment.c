@@ -9,7 +9,7 @@
 
 t_zone *get_zone(void);
 void    *align_address(void *ptr);
-
+void	ft_putnbr_fd(int n, int fd);
 
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
@@ -24,7 +24,9 @@ t_segment   *create_new_segment(size_t type) {
     if (seg == MAP_FAILED)
         return (NULL);
     
-    printf("New segment! %zu\n", rounds_size);
+    write(1, "New segment", 11);
+    ft_putnbr_fd(rounds_size, 1);
+    write(1, "\n", 1);
 
     seg->buffer = align_address((void *)(seg + 1));
     seg->size = rounds_size;
@@ -49,20 +51,18 @@ void    add_new_segment(size_t type) {
     
     if (!new_seg)
         return;
-
+    
+    new_seg->prev = NULL;
+    if (new_seg->next)
+        new_seg->next->prev = new_seg;
+    
     if (IS_TINY(type)) {
         new_seg->type = 0;
         new_seg->next = zone->tiny;
-        new_seg->prev = NULL;
-        if (new_seg->next)
-            new_seg->next->prev = new_seg;
         zone->tiny = new_seg;
     } else if (IS_SMALL(type)) {
         new_seg->type = 1;
         new_seg->next = zone->small;
-        new_seg->prev = NULL;
-        if (new_seg->next)
-            new_seg->next->prev = new_seg;
         zone->small = new_seg;
     }
 }
@@ -98,7 +98,7 @@ t_segment   *create_large_segment(size_t size) {
 
     seg->blocks = block;
     seg->size = total_size;
-    seg->type = large;
+    seg->type = 2;
     seg->next = NULL;
     seg->prev = NULL;
     
