@@ -57,11 +57,11 @@ void    add_new_segment(size_t type) {
         new_seg->next->prev = new_seg;
     
     if (IS_TINY(type)) {
-        new_seg->type = 0;
+        new_seg->type = tiny;
         new_seg->next = zone->tiny;
         zone->tiny = new_seg;
     } else if (IS_SMALL(type)) {
-        new_seg->type = 1;
+        new_seg->type = small;
         new_seg->next = zone->small;
         zone->small = new_seg;
     }
@@ -87,10 +87,11 @@ t_segment   *create_large_segment(size_t size) {
     t_block *block = (t_block *)ptr;
 
 
+    write(1, "New segment ", 12);
+    ft_putnbr_fd(total_size, 1);
+    write(1, "\n", 1);
     
     block->size = (total_size - ((uintptr_t)block - (uintptr_t)seg) - sizeof(t_block));
-    printf("New segment! %zu\n", total_size);
-
     block->is_used = false;
     block->next = NULL;
     block->prev = NULL;
@@ -98,7 +99,7 @@ t_segment   *create_large_segment(size_t size) {
 
     seg->blocks = block;
     seg->size = total_size;
-    seg->type = 2;
+    seg->type = large;
     seg->next = NULL;
     seg->prev = NULL;
     

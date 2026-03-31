@@ -7,6 +7,7 @@
 
 t_zone      *get_zone(void);
 void        ft_putnbr_fd(int n, int fd);
+void        print_segment_informations(t_segment *seg);
 
 static    void    merge_block(t_block *block) {
     if (!block)
@@ -87,11 +88,34 @@ static  void    remove_large_segment(t_block *block) {
     if (!segment->prev && !segment->next)
         get_zone()->large = NULL;
 
-    write(1, "Segment removed!", 17);
+    write(1, "Segment removed ", 17);
     ft_putnbr_fd(segment->size, 1);
     write(1, "\n", 1);
     
     munmap(segment, segment->size);
+}
+
+
+void    count_segment_and_block(t_segment *segment) {
+    size_t      i = 0;
+    t_segment   *tmp = segment;
+
+    while (tmp) {
+        i ++;
+        size_t x = 0;
+        t_block * block_tmp = tmp->blocks;
+        while (block_tmp) {
+            block_tmp = block_tmp->next;
+            x ++;
+        }
+        write(1, "have ", 6);
+        ft_putnbr_fd(x, 1);
+        write(1, " blocks\n", 9);
+
+        tmp = tmp->next;
+    }
+    ft_putnbr_fd(i, 1);
+    write(1, " :total segments \n ", 20);
 }
 
 
@@ -107,4 +131,5 @@ void    free(void *ptr) {
     }
 
     remove_large_segment(block);
+    count_segment_and_block(get_zone()->large);
 }
