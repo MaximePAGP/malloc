@@ -85,24 +85,24 @@ void test_large(void) {
 
 
 void    test_free(void) {
-    char *test1 = malloc(6000 * sizeof(char));
-    char *test2 = malloc(6000 * sizeof(char));
-    char *test3 = malloc(6000 * sizeof(char));
-    // char *test3 = malloc(64 * sizeof(char));
+    size_t  i = 25;
+    char    *test[i + 1];
 
-    
-    // if (!test1 || !test2 || !test3) {
-    //     return;
-    // }
-    
-    // strcpy(test1, "hello");
-    // strcpy(test2, "world");
-    
-    // printf("%s %s\n", test1, test2);
+    size_t x = 0;
+    while (i > x) {
+        test[x] = malloc(sizeof(char) * 65);
+        if (test[x]) strcpy(test[x], "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\n\0");
+        write(1, test[x], 64);
+        x ++;
+    }
+    test[x] = NULL;
 
-    free(test1);
-    free(test2);
-    free(test3);
+    x = 0;
+    while (i > x) {
+        free(test[x]);
+        x ++;
+    }
+
 }
 
 

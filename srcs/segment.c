@@ -18,19 +18,25 @@ t_segment   *create_new_segment(size_t type) {
     size_t      rounds_size = (((seg_size + page_size - 1) / page_size) * page_size);
 
     seg = mmap(NULL, rounds_size,
-        PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE,
-            -1, 0);
+        PROT_READ | PROT_WRITE,
+        MAP_ANONYMOUS | MAP_PRIVATE,
+        -1, 0);
 
     if (seg == MAP_FAILED)
         return (NULL);
-    
-    write(1, "New segment", 11);
+
+    write(1, "New segment ", 12);
     ft_putnbr_fd(rounds_size, 1);
     write(1, "\n", 1);
 
-    seg->buffer = align_address((void *)(seg + 1));
-    seg->size = rounds_size;
 
+    seg->buffer = align_address((void *)(seg + 1));
+
+    seg->size = rounds_size;
+    seg->next = NULL;
+    seg->prev = NULL;
+
+    
     t_block *block = (t_block *)seg->buffer;
     
     block->size = (rounds_size - ((uintptr_t)seg->buffer - (uintptr_t)seg) - sizeof(t_block));
@@ -40,29 +46,29 @@ t_segment   *create_new_segment(size_t type) {
     block->segment_link = seg;
 
     seg->blocks = block;
-    seg->next = NULL;
-    
     return (seg);
 }
 
 void    add_new_segment(size_t type) {
     t_zone      *zone = get_zone();
     t_segment   *new_seg = create_new_segment(type);
-    
+
     if (!new_seg)
         return;
-    
+
     new_seg->prev = NULL;
-    if (new_seg->next)
-        new_seg->next->prev = new_seg;
-    
+
     if (IS_TINY(type)) {
         new_seg->type = tiny;
         new_seg->next = zone->tiny;
+        if (zone->tiny)
+            zone->tiny->prev = new_seg;
         zone->tiny = new_seg;
     } else if (IS_SMALL(type)) {
         new_seg->type = small;
         new_seg->next = zone->small;
+        if (zone->small)
+            zone->small->prev = new_seg;
         zone->small = new_seg;
     }
 }
@@ -86,22 +92,22 @@ t_segment   *create_large_segment(size_t size) {
 
     t_block *block = (t_block *)ptr;
 
-
     write(1, "New segment ", 12);
     ft_putnbr_fd(total_size, 1);
     write(1, "\n", 1);
-    
+
+    seg->size = total_size;
+    seg->type = large;
+    seg->next = NULL;
+    seg->prev = NULL;
+
     block->size = (total_size - ((uintptr_t)block - (uintptr_t)seg) - sizeof(t_block));
-    block->is_used = false;
+    block->is_used = true;
     block->next = NULL;
     block->prev = NULL;
     block->segment_link = seg;
 
     seg->blocks = block;
-    seg->size = total_size;
-    seg->type = large;
-    seg->next = NULL;
-    seg->prev = NULL;
-    
+
     return (seg);
 }

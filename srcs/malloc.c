@@ -19,7 +19,7 @@ void    *align_address(void *ptr);
 
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
-
+void	ft_putnbr_fd(int n, int fd);
 
 static  void    *manage_tiny(size_t size) {
     t_block *block = NULL;

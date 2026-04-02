@@ -6,7 +6,7 @@
 #include <sys/mman.h>
 
 t_zone *get_zone(void);
-
+size_t  align_size(size_t size);
 
 bool    can_split(t_block *block, size_t size) {
     if (!block)
@@ -28,7 +28,12 @@ void    split_block(t_block *block, size_t size) {
     if (!block)
         return;
 
-    t_block *new_block = (t_block *)((void *)(block + 1) + size);
+    size = align_size(size);
+
+    if (block->size <= (size + sizeof(t_block)))
+        return;
+
+    t_block *new_block = (t_block *)((char *)(block + 1) + size);
 
     new_block->size = (block->size - size - sizeof(t_block));
     new_block->is_used = false;
