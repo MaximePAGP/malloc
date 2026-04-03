@@ -7,13 +7,18 @@
 #include <stdio.h>
 #include <stdint.h>
 
-void    show_alloc_mem(void) {
 
+void	ft_putnbr_fd(int n, int fd);
+t_zone *get_zone(void);
+
+void    show_alloc_mem(void) {
+    t_zone  *zone = get_zone();
+
+    
 }
 
 
 void    print_segment_informations(t_segment *seg) {
-    char        *segment_sep = "====================\n";
     t_segment   *tmp = seg;
     size_t      i = 0;
 
@@ -21,8 +26,10 @@ void    print_segment_informations(t_segment *seg) {
         size_t  mem_used = 0;
         size_t  mem_unused = 0;
 
-        printf("%s", segment_sep);
-        printf("Segment %ld\n", i);
+        write(1, "#########################\n", 27);
+        write(1, "Segment: ", 10);
+        ft_putnbr_fd((int)i, 1);
+        write(1, "\n", 1);
         t_block *block = tmp->blocks;
 
         size_t x = 0;
@@ -34,13 +41,18 @@ void    print_segment_informations(t_segment *seg) {
                 mem_used += block->size;
             block = block->next;
         }
-        printf("Have %ld blocks \n\
-            bytes usable %ld\n\
-            bytes used %ld\n", x, mem_unused, mem_used);
-        printf("%s", segment_sep);
+        write(1, "Have ", 6);
+        ft_putnbr_fd((int)x, 1);
+        write(1, " block \n", 9);
+        write(1, " bytes usable ", 15);
+        ft_putnbr_fd((int)mem_unused, 1);
+        write(1, "\nbytes used ", 13);
+        ft_putnbr_fd((int)mem_unused, 1);
+        write(1, "\n", 1);
+        write(1, "#########################\n", 27);
         i ++;
         tmp = tmp->next;
     }
-    printf("#########################\n");
-    printf("#########################\n");
+    write(1, "#########################\n", 27);
+    write(1, "#########################\n", 27);
 }
