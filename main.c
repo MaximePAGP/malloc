@@ -85,12 +85,12 @@ void test_large(void) {
 
 
 void    test_free(void) {
-    size_t  i = 25;
+    size_t  i = 10;
     char    *test[i + 1];
 
     size_t x = 0;
     while (i > x) {
-        test[x] = malloc(sizeof(char) * 65);
+        test[x] = malloc(sizeof(char) * 6500);
         if (test[x]) strcpy(test[x], "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\n\0");
         write(1, test[x], 64);
         x ++;
@@ -111,5 +111,6 @@ int main(void) {
     // test_small();
     // test_large();
     test_free();
+
     return 0;
 }
