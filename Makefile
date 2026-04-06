@@ -16,6 +16,7 @@ SRCS			= 	./srcs/malloc.c \
 					./srcs/show_alloc_mem.c \
 					./srcs/align_address.c \
 					./srcs/ft_putnbr.c \
+					./srcs/ft_putbnr_base.c \
 
 OBJS_DIR		= .objs
 
@@ -45,4 +46,4 @@ fclean:		clean
 
 re:			fclean all
 
-.PHONY:		all clean fclean re
+.PHONY:		all clean fclean re test

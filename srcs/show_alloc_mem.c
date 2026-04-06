@@ -6,26 +6,86 @@
 #include <sys/mman.h>
 #include <stdio.h>
 #include <stdint.h>
+#include <string.h>
 
 
+void    ft_putnbr_base_fd(uint64_t n, size_t range, size_t max, int fd, char *base);
 void	ft_putnbr_fd(int n, int fd);
-t_zone *get_zone(void);
+t_zone  *get_zone(void);
 
 
-void    print_hexa_address(void *ptr) {
+
+    void    print_hexa_address(void *start, void *end) {
     char        *base = "0123456789ABCDEF";
-    uintptr_t   address = (uintptr_t)ptr;
-    size_t      i = 0;
+    size_t      lenght_display = 5;
+    uintptr_t   add_start = (uintptr_t)start;
+    uintptr_t   add_end = (uintptr_t)end;
 
-    write(1; "0x", 2);
+
+    if (!start) return;
+
+    write(1, "0x", 3);
+    ft_putnbr_base_fd(add_start, 0, lenght_display ,1, base);
     
+    if (!end) return;
+    
+    write(1, " - ", 4);
+    write(1, "0x", 3);
+    ft_putnbr_base_fd(add_end, 0, lenght_display, 1, base);
+}
+
+
+static  void    print_bytes(size_t nb) {
+    write(1, " : ", 4);
+    ft_putnbr_fd(nb, 1);
+    write(1, " bytes\n", 8);
+
+}
+
+
+static  size_t    compute_blocks_size_and_print_address(t_segment *segment, const char *announcement) {
+    t_segment   *tmp = segment;
+    size_t      total = 0;
+
+    while (tmp) {
+        write(1, announcement, strlen(announcement));
+        print_hexa_address(tmp ,NULL);
+        write(1, "\n", 1);
+        t_block *block = tmp->blocks;
+        
+
+        while (block) {
+            if (!block->is_used) {
+                block = block->next;
+                continue;
+            }
+
+            void *start = (void *)(block + 1);
+            void *end = (void *)((char *)start + block->size);
+            
+            print_hexa_address(start, end);
+            print_bytes(block->size);
+
+            total += block->size;
+            block = block->next;
+        }            
+        tmp = tmp->next;
+    }
+    
+    return (total);
 }
 
 
 void    show_alloc_mem(void) {
     t_zone  *zone = get_zone();
+    size_t  total_size = 0;
 
-    
+    total_size += compute_blocks_size_and_print_address(zone->tiny, "TINY : ");
+    total_size += compute_blocks_size_and_print_address(zone->small, "SMALL : ");
+    total_size += compute_blocks_size_and_print_address(zone->large, "LARGE : ");
+
+    write(1, "Total", 6);
+    print_bytes(total_size);
 }
 
 

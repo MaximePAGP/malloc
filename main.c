@@ -13,7 +13,8 @@ void    print_ptr_is_aligned(void *ptr) {
     }
 }
 
-
+void    show_alloc_mem(void);
+void    print_hexa_address(void *start, void *end);
 
 void test_tiny(void) {
     char *test1 = malloc(64 * sizeof(char));
@@ -90,13 +91,13 @@ void    test_free(void) {
 
     size_t x = 0;
     while (i > x) {
-        test[x] = malloc(sizeof(char) * 6500);
+        test[x] = malloc(sizeof(char*) * 10);
         if (test[x]) strcpy(test[x], "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\n\0");
         write(1, test[x], 64);
         x ++;
     }
     test[x] = NULL;
-
+    show_alloc_mem();
     x = 0;
     while (i > x) {
         free(test[x]);
@@ -106,11 +107,26 @@ void    test_free(void) {
 }
 
 
+
 int main(void) {
     // test_tiny();
     // test_small();
     // test_large();
-    test_free();
+    // test_free();
+
+    size_t asked = 64;
+
+    char *test = malloc(asked);
+    char *smallTest = malloc(asked + asked);
+    char *largeTest = malloc(asked*asked);
+    
+    show_alloc_mem();
+    print_hexa_address(test, test + asked);
+    write(1, "\n", 1);
+    print_hexa_address(smallTest, smallTest + asked + asked);
+    write(1, "\n", 1);
+    print_hexa_address(largeTest, largeTest + asked * asked);
+    write(1, "\n", 1);
 
     return 0;
 }
