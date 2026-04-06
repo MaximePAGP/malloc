@@ -11,6 +11,17 @@
 void	ft_putnbr_fd(int n, int fd);
 t_zone *get_zone(void);
 
+
+void    print_hexa_address(void *ptr) {
+    char        *base = "0123456789ABCDEF";
+    uintptr_t   address = (uintptr_t)ptr;
+    size_t      i = 0;
+
+    write(1; "0x", 2);
+    
+}
+
+
 void    show_alloc_mem(void) {
     t_zone  *zone = get_zone();
 
