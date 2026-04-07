@@ -142,6 +142,45 @@ void    tiny_has_100_allocations(void) {
 }
 
 
+void    small_has_100_allocations(void) {
+    write(1, "############ small_has_100_allocations ########\n", 48);
+    size_t length = 150;
+    char *test[length];
+
+    for (size_t i = 0; i < length; i++) {
+        test[i] = malloc(512);
+        print_ptr_is_aligned(test[i]);
+    }
+    
+    show_alloc_mem();
+
+    for (size_t i = 0; i < length; i++) {
+        free(test[i]);
+    }
+    write(1, "###################################\n\n\n", 39);
+}
+
+
+void    large_has_one_allocation(void) {
+    write(1, "############ large_has_100_allocations ########\n", 48);
+    size_t length = 10;
+    char *test[length];
+
+    for (size_t i = 0; i < length; i++) {
+        test[i] = malloc(513);
+        print_ptr_is_aligned(test[i]);
+    }
+    
+    show_alloc_mem();
+
+    for (size_t i = 0; i < length; i++) {
+        free(test[i]);
+    }
+    write(1, "###################################\n\n\n", 39);
+}
+
+
+
 int main(void) {
     // test_tiny();
     // test_small();
@@ -149,6 +188,8 @@ int main(void) {
     // test_free();
 
     tiny_has_100_allocations();
+    small_has_100_allocations();
+    large_has_one_allocation();
 
     return 0;
 }
