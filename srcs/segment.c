@@ -10,11 +10,13 @@
 t_zone *get_zone(void);
 void    *align_address(void *ptr);
 void	ft_putnbr_fd(int n, int fd);
+void    ft_write(const char *str);
+
 
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
     int         page_size = getpagesize();
-    size_t      seg_size = (type + sizeof(t_block) + sizeof(t_segment));
+    size_t      seg_size = (type + sizeof(t_block) + sizeof(t_segment)) * 70;
     size_t      rounds_size = (((seg_size + page_size - 1) / page_size) * page_size);
 
     seg = mmap(NULL, rounds_size,

@@ -16,6 +16,7 @@ void    add_new_segment(size_t type);
 void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
 void    *align_address(void *ptr);
+void    ft_write(const char *str);
 
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
@@ -36,7 +37,7 @@ static  void    *manage_tiny(size_t size) {
 
     if (can_split(block, size))
         split_block(block, size);
-
+    
     block->is_used = true;
 
     return (block + 1);

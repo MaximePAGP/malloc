@@ -12,7 +12,7 @@
 void    ft_putnbr_base_fd(uint64_t n, size_t range, size_t max, int fd, char *base);
 void	ft_putnbr_fd(int n, int fd);
 t_zone  *get_zone(void);
-
+void    ft_write(const char *str);
 
 
     void    print_hexa_address(void *start, void *end) {
@@ -24,21 +24,21 @@ t_zone  *get_zone(void);
 
     if (!start) return;
 
-    write(1, "0x", 3);
+    ft_write("0x");
     ft_putnbr_base_fd(add_start, 0, lenght_display ,1, base);
     
     if (!end) return;
     
-    write(1, " - ", 4);
-    write(1, "0x", 3);
+    ft_write(" - ");
+    ft_write("0x");
     ft_putnbr_base_fd(add_end, 0, lenght_display, 1, base);
 }
 
 
 static  void    print_bytes(size_t nb) {
-    write(1, " : ", 4);
+    ft_write(" : ");
     ft_putnbr_fd(nb, 1);
-    write(1, " bytes\n", 8);
+    ft_write(" bytes\n");
 
 }
 
@@ -48,27 +48,30 @@ static  size_t    compute_blocks_size_and_print_address(t_segment *segment, cons
     size_t      total = 0;
 
     while (tmp) {
-        write(1, announcement, strlen(announcement));
+        ft_write(announcement);
         print_hexa_address(tmp ,NULL);
-        write(1, "\n", 1);
+        ft_write("\n");
         t_block *block = tmp->blocks;
-        
+        size_t  x = 0;
 
         while (block) {
+
             if (!block->is_used) {
                 block = block->next;
                 continue;
             }
-
+            x ++;
             void *start = (void *)(block + 1);
             void *end = (void *)((char *)start + block->size);
             
             print_hexa_address(start, end);
             print_bytes(block->size);
-
             total += block->size;
             block = block->next;
-        }            
+        }       
+        ft_write("Used blocks: ");
+        ft_putnbr_fd(x, 1);
+        ft_write("\n");
         tmp = tmp->next;
     }
     
@@ -84,7 +87,7 @@ void    show_alloc_mem(void) {
     total_size += compute_blocks_size_and_print_address(zone->small, "SMALL : ");
     total_size += compute_blocks_size_and_print_address(zone->large, "LARGE : ");
 
-    write(1, "Total", 6);
+    ft_write("Total");
     print_bytes(total_size);
 }
 
@@ -97,10 +100,10 @@ void    print_segment_informations(t_segment *seg) {
         size_t  mem_used = 0;
         size_t  mem_unused = 0;
 
-        write(1, "#########################\n", 27);
-        write(1, "Segment: ", 10);
+        ft_write("#########################\n");
+        ft_write("Segment: ");
         ft_putnbr_fd((int)i, 1);
-        write(1, "\n", 1);
+        ft_write("\n");
         t_block *block = tmp->blocks;
 
         size_t x = 0;
@@ -112,18 +115,18 @@ void    print_segment_informations(t_segment *seg) {
                 mem_used += block->size;
             block = block->next;
         }
-        write(1, "Have ", 6);
+        ft_write("Have ");
         ft_putnbr_fd((int)x, 1);
-        write(1, " block \n", 9);
-        write(1, " bytes usable ", 15);
+        ft_write(" block \n");
+        ft_write(" bytes usable ");
         ft_putnbr_fd((int)mem_unused, 1);
-        write(1, "\nbytes used ", 13);
+        ft_write("\nbytes used ");
         ft_putnbr_fd((int)mem_unused, 1);
-        write(1, "\n", 1);
-        write(1, "#########################\n", 27);
+        ft_write("\n");
+        ft_write("#########################\n");
         i ++;
         tmp = tmp->next;
     }
-    write(1, "#########################\n", 27);
-    write(1, "#########################\n", 27);
+    ft_write("#########################\n");
+    ft_write("#########################\n");
 }
