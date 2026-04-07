@@ -7,6 +7,9 @@
 
 t_zone *get_zone(void);
 size_t  align_size(size_t size);
+void    ft_write(const char *str);
+void	ft_putnbr_fd(int n, int fd);
+
 
 bool    can_split(t_block *block, size_t size) {
     if (!block)
@@ -19,7 +22,7 @@ bool    can_split(t_block *block, size_t size) {
 bool    can_fill(t_block *block, size_t size) {
     if (!block)
         return (false);
-    if (block->size >= size && !can_split(block, size))
+    if (block->size >= (size + sizeof(t_block) + 1) && !can_split(block, size))
         return (true);
     return (false);
 }
@@ -29,9 +32,6 @@ void    split_block(t_block *block, size_t size) {
         return;
 
     size = align_size(size);
-
-    if (block->size <= (size + sizeof(t_block)))
-        return;
 
     t_block *new_block = (t_block *)((char *)(block + 1) + size);
 
@@ -67,14 +67,15 @@ t_block *get_unused_block(t_segment *segment) {
 
 t_block *find_valid_block(t_segment *segment, size_t size) {
     if (!segment)
-        return NULL;
+        return (NULL);
 
     t_segment *tmp = segment;
     while (tmp) {
         t_block *block = tmp->blocks;
         while (block) {
-            if (!block->is_used && (can_fill(block, size) || can_split(block, size)))
+            if (!block->is_used && (can_fill(block, size) || can_split(block, size))) {
                 return (block);
+            }
             block = block->next;
         }
         tmp = tmp->next;

@@ -107,13 +107,7 @@ void    test_free(void) {
 }
 
 
-
-int main(void) {
-    // test_tiny();
-    // test_small();
-    // test_large();
-    // test_free();
-
+void test(void) {
     size_t asked = 64;
 
     char *test = malloc(asked);
@@ -127,6 +121,34 @@ int main(void) {
     write(1, "\n", 1);
     print_hexa_address(largeTest, largeTest + asked * asked);
     write(1, "\n", 1);
+}
+
+void    tiny_has_100_allocations(void) {
+    write(1, "############ tiny_has_100_allocations ########\n", 48);
+    size_t length = 150;
+    char *test[length];
+
+    for (size_t i = 0; i < length; i++) {
+        test[i] = malloc(64);
+        print_ptr_is_aligned(test[i]);
+    }
+    
+    show_alloc_mem();
+
+    for (size_t i = 0; i < length; i++) {
+        free(test[i]);
+    }
+    write(1, "###################################\n\n\n", 39);
+}
+
+
+int main(void) {
+    // test_tiny();
+    // test_small();
+    // test_large();
+    // test_free();
+
+    tiny_has_100_allocations();
 
     return 0;
 }
