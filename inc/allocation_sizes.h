@@ -1,6 +1,10 @@
 #ifndef ALLOCATION_SIZES_H
 #define ALLOCATION_SIZES_H
 
+    #ifndef DEBUG_TRACE
+        #define DEBUG_TRACE  0
+    #endif 
+
     #ifndef TINY
         #define TINY  64
     #endif

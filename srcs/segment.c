@@ -11,7 +11,7 @@ t_zone *get_zone(void);
 void    *align_address(void *ptr);
 void	ft_putnbr_fd(int n, int fd);
 void    ft_write(const char *str);
-
+void    print_segment_type(const char *type, size_t size);
 
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
@@ -26,11 +26,6 @@ t_segment   *create_new_segment(size_t type) {
 
     if (seg == MAP_FAILED)
         return (NULL);
-
-    write(1, "New segment ", 12);
-    ft_putnbr_fd(rounds_size, 1);
-    write(1, "\n", 1);
-
 
     seg->buffer = align_address((void *)(seg + 1));
 
@@ -66,12 +61,14 @@ void    add_new_segment(size_t type) {
         if (zone->tiny)
             zone->tiny->prev = new_seg;
         zone->tiny = new_seg;
+        if (DEBUG_TRACE) print_segment_type("TINY", new_seg->size);
     } else if (IS_SMALL(type)) {
         new_seg->type = small;
         new_seg->next = zone->small;
         if (zone->small)
             zone->small->prev = new_seg;
         zone->small = new_seg;
+        if (DEBUG_TRACE) print_segment_type("SMALL", new_seg->size);
     }
 }
 
@@ -94,9 +91,7 @@ t_segment   *create_large_segment(size_t size) {
 
     t_block *block = (t_block *)ptr;
 
-    write(1, "New segment ", 12);
-    ft_putnbr_fd(total_size, 1);
-    write(1, "\n", 1);
+    if (DEBUG_TRACE) print_segment_type("LARGE", seg->size);
 
     seg->size = total_size;
     seg->type = large;

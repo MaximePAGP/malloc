@@ -9,7 +9,7 @@ t_zone *get_zone(void);
 size_t  align_size(size_t size);
 void    ft_write(const char *str);
 void	ft_putnbr_fd(int n, int fd);
-
+void    print_split_block(t_block *block, t_block *new_block);
 
 bool    can_split(t_block *block, size_t size) {
     if (!block)
@@ -45,6 +45,8 @@ void    split_block(t_block *block, size_t size) {
 
     block->size = size;
     block->next = new_block;
+
+    if (DEBUG_TRACE) print_split_block(block, new_block);
 }
 
 

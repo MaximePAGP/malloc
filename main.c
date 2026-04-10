@@ -179,15 +179,37 @@ void test_threads(void) {
 }
 
 
+void    test_coalescing(void) {
+    size_t  len = 10;
+    char    *test[len];
+
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(10);
+        print_ptr_is_aligned(test[i]);
+    }
+
+    show_alloc_mem();
+ 
+    for (size_t i = 0; i < len; i++) {
+        if (i % 2 == 0) free(test[i]);
+    }
+
+    free(test[3]);
+    free(test[9]);
+    free(test[5]);
+    free(test[7]);
+    free(test[1]);
+}
+
 int main(void) {
     // test_tiny();
     // test_small();
     // test_large();
     // test_size_block();
-    test_threads();
+    // test_threads();
     // tiny_has_100_allocations();
     // small_has_100_allocations();
     // large_has_one_allocation();
-
+    test_coalescing();
     return 0;
 }

@@ -5,6 +5,9 @@ endif
 NAME			= libft_malloc_${HOSTTYPE}.so
 LINK			= libft_malloc.so
 
+
+DEBUG_TRACE		= 1
+
 CC				= cc
 
 SRCS			= 	./srcs/malloc.c \
@@ -26,7 +29,7 @@ OBJS			=	${SRCS:%.c=$(OBJS_DIR)/%.o}
 
 DEPS			= 	${OBJS:.o=.d}
 
-CFLAGS			= -Wall -Wextra -Werror -fPIC -MMD -MP -I ./inc
+CFLAGS			= -Wall -Wextra -Werror -fPIC -MMD -MP -I ./inc -D DEBUG_TRACE=${DEBUG_TRACE}
 
 $(OBJS_DIR)/%.o: %.c Makefile
 			@mkdir -p $(dir $@)

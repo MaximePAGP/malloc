@@ -10,7 +10,7 @@ t_zone      *get_zone(void);
 pthread_mutex_t *get_mutex(void);
 void        ft_putnbr_fd(int n, int fd);
 void        print_segment_informations(t_segment *seg);
-
+void        print_remove_segment(const char *type, size_t size);
 
 static  bool    is_segment_empty(t_segment *seg) {
     t_block *b = seg->blocks;
@@ -27,6 +27,8 @@ static  bool    is_segment_empty(t_segment *seg) {
 static  void    merge_block(t_block *block) {
     if (!block)
         return;
+
+    
 
     block->is_used = false;
 
@@ -81,11 +83,9 @@ static  void    remove_segment_on_last_block(t_segment *segment) {
 
     munmap(segment, size);
 
-    write(1, "Segment removed ", 16);
-    if (type == tiny) write(1, "tiny ", 5);
-    if (type == small) write(1, "small ", 6);
-    ft_putnbr_fd(size, 1);
-    write(1, "\n", 1);
+    char *char_type = (segment->type == tiny) ? "TINY" : "SMALL"; 
+
+    if (DEBUG_TRACE) print_remove_segment(char_type, segment->size);
 }
 
 
@@ -105,9 +105,7 @@ static  void    remove_large_segment(t_block *block) {
     size_t size = segment->size;
     munmap(segment, size);
 
-    write(1, "Segment removed ", 17);
-    ft_putnbr_fd(size, 1);
-    write(1, "\n", 1);
+    if (DEBUG_TRACE) print_remove_segment("LARGE", segment->size);
 }
 
 
