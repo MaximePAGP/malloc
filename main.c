@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <pthread.h>
 
 void    print_ptr_is_aligned(void *ptr) {
     int     aligned = ((uintptr_t)ptr % 16) == 0;
@@ -139,13 +140,51 @@ void    large_has_one_allocation(void) {
 }
 
 
+void *routine(void *arg)
+{
+    (void)arg;
+
+    size_t length = 150;
+    char *test[length];
+
+    for (size_t i = 0; i < length; i++) {
+        test[i] = malloc(10);
+        strcpy(test[i], "coucouqw\0");
+        print_ptr_is_aligned(test[i]);
+        show_alloc_mem();
+    }
+
+    for (size_t i = 0; i < length; i++) {
+        free(test[i]);
+    }
+
+    return NULL;
+}
+
+void test_threads(void) {
+    size_t  len = 15;
+    pthread_t th[len];
+
+    write(1, "############ test_threads ########\n", 36);
+
+    for (int i = 0; i < len; i++)
+        pthread_create(&th[i], NULL, routine, NULL);
+
+    for (int i = 0; i < len; i++)
+        pthread_join(th[i], NULL);
+
+    show_alloc_mem();
+
+    write(1, "###################################\n\n\n", 39);
+}
+
 
 int main(void) {
-    test_tiny();
-    test_small();
-    test_large();
-    test_size_block();
-
+    // test_tiny();
+    // test_small();
+    // test_large();
+    // test_size_block();
+    test_threads();
     // tiny_has_100_allocations();
     // small_has_100_allocations();
     // large_has_one_allocation();

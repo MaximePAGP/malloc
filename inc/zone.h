@@ -5,6 +5,7 @@
 
 #include <stddef.h>
 #include <stdbool.h>
+#include <pthread.h>
 
 typedef struct s_segment t_segment;
 typedef struct s_block t_block;
@@ -33,5 +34,9 @@ typedef struct s_zone {
 } t_zone;
 
 extern t_zone zone;
+extern pthread_mutex_t mutex;
+
+
+
 
 #endif

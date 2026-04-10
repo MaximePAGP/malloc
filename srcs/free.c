@@ -5,7 +5,9 @@
 #include <stdio.h>
 #include <unistd.h>
 #include <stdint.h>
+
 t_zone      *get_zone(void);
+pthread_mutex_t *get_mutex(void);
 void        ft_putnbr_fd(int n, int fd);
 void        print_segment_informations(t_segment *seg);
 
@@ -138,14 +140,17 @@ void    count_segment_and_block(t_segment *segment) {
 
 void    free(void *ptr) {
     if (!ptr) return;
+    pthread_mutex_lock(get_mutex());
     t_block     *block = ((t_block *)ptr - 1);
     t_segment   *segment = block->segment_link;
 
     if (segment->type != large) {
         merge_block(block);
         remove_segment_on_last_block(segment);
+        pthread_mutex_unlock(get_mutex());
         return;
     }
     remove_large_segment(block);
+    pthread_mutex_unlock(get_mutex());
 }
 

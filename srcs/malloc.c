@@ -6,6 +6,7 @@
 #include <unistd.h>
 
 t_zone      *get_zone(void);
+pthread_mutex_t *get_mutex(void);
 t_block     *find_valid_block(t_segment *segment, size_t size);
 t_block     *get_unused_block(t_segment *segment);
 t_segment   *create_large_segment(size_t size);
@@ -88,24 +89,21 @@ static  void    *manage_large(size_t size) {
     return (block + 1);
 }
 
-
 void    *malloc(size_t size) {
+    pthread_mutex_lock(get_mutex());
     void    *result = NULL;
     size_t  aligned_size = align_size(size);
     
     if (IS_TINY(aligned_size)) {
         result = manage_tiny(aligned_size);
         // print_segment_informations(get_zone()->tiny);
-       return (result);
     } else if (IS_SMALL(aligned_size)) {
         result = manage_small(aligned_size);
         // print_segment_informations(get_zone()->small);
-       return (result);
     } else if (IS_LARGE(aligned_size)) {
         result = manage_large(aligned_size);
         //print_segment_informations(get_zone()->large);
-       return (result);
     }
-
+    pthread_mutex_unlock(get_mutex());
     return (result);
 }

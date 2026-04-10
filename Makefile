@@ -18,6 +18,7 @@ SRCS			= 	./srcs/malloc.c \
 					./srcs/ft_putnbr.c \
 					./srcs/ft_putbnr_base.c \
 					./srcs/ft_write.c \
+					./srcs/mutex.c \
 
 OBJS_DIR		= .objs
 

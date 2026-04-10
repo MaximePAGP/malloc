@@ -13,6 +13,8 @@ void    ft_putnbr_base_fd(uint64_t n, size_t range, size_t max, int fd, char *ba
 void	ft_putnbr_fd(int n, int fd);
 t_zone  *get_zone(void);
 void    ft_write(const char *str);
+pthread_mutex_t *get_mutex(void);
+
 
 
     void    print_hexa_address(void *start, void *end) {
@@ -80,6 +82,7 @@ static  size_t    compute_blocks_size_and_print_address(t_segment *segment, cons
 
 
 void    show_alloc_mem(void) {
+    pthread_mutex_lock(get_mutex());
     t_zone  *zone = get_zone();
     size_t  total_size = 0;
 
@@ -89,6 +92,7 @@ void    show_alloc_mem(void) {
 
     ft_write("Total");
     print_bytes(total_size);
+    pthread_mutex_unlock(get_mutex());
 }
 
 
