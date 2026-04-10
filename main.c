@@ -17,97 +17,56 @@ void    show_alloc_mem(void);
 void    print_hexa_address(void *start, void *end);
 
 void test_tiny(void) {
-    char *test1 = malloc(64 * sizeof(char));
-    char *test2 = malloc(64 * sizeof(char));
-    char *test3 = malloc(64 * sizeof(char));
-
+    size_t  len = 11;    
+    char *test[len];
     
-    if (!test1 || !test2 || !test3) {
-        return;
-    }
-    int i = 1;
-    while (i < 150) {
-        char *test3 = malloc(64 * sizeof(char));
-        if (test3)
-            print_ptr_is_aligned(test3);
-        i++;
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(64 * sizeof(char));
+        strcpy(test[i], "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\0");
+        printf("%s\n", test[i]);
+        print_ptr_is_aligned(test[i]);
     }
 
-    strcpy(test1, "hello");
-    strcpy(test2, "world");
-    
-    printf("%s %s\n", test1, test2);
+    for (size_t i = 0; i < len; i++) {
+        free(test[i]);
+    }
 }
 
 void test_small(void) {
-    char *test1 = malloc(500 * sizeof(char));
-    char *test2 = malloc(500 * sizeof(char));
-    char *test3 = malloc(500 * sizeof(char));
-
+    size_t  len = 150;    
+    char *test[len];
     
-    if (!test1 || !test2) {
-        return;
-    }
-    int i = 1;
-    while (i < 150) {
-        char *test3 = malloc(500 * sizeof(char));
-        if (test3)
-            print_ptr_is_aligned(test3);
-        i++;
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(412 * sizeof(char));
+        strcpy(test[i], "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\0");
+        printf("%s\n", test[i]);
+        print_ptr_is_aligned(test[i]);
     }
 
-    strcpy(test1, "hello");
-    strcpy(test2, "world");
-    
-    printf("%s %s\n", test1, test2);
+    for (size_t i = 0; i < len; i++) {
+        free(test[i]);
+    }
 }
 
 void test_large(void) {
-    char *test1 = malloc(1024 * sizeof(char));
-    char *test2 = malloc(1024 * sizeof(char));
-    char *test3 = malloc(1024 * sizeof(char));
-
-    if (!test1 || !test2 || !test3) {
-        return;
-    }
+    size_t  len = 150;    
+    char *test[len];
     
-    int i = 0;
-    while (i < 1024) {
-        test1[i] = 'a';
-        test2[i] = 'b';
-        test3[i] = 'c';
-        i++;
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(1024 * sizeof(char));
+        strcpy(test[i], "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\0");
+        printf("%s\n", test[i]);
+        print_ptr_is_aligned(test[i]);
     }
-    test1[1023] = '\0';
-    test2[1023] = '\0';
-    test3[1023] = '\0';
-    printf("%s\n %s\n %s\n", test1, test2, test3);
+
+    for (size_t i = 0; i < len; i++) {
+        free(test[i]);
+    }
 }
 
 
-void    test_free(void) {
-    size_t  i = 10;
-    char    *test[i + 1];
 
-    size_t x = 0;
-    while (i > x) {
-        test[x] = malloc(sizeof(char*) * 10);
-        if (test[x]) strcpy(test[x], "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\n\0");
-        write(1, test[x], 64);
-        x ++;
-    }
-    test[x] = NULL;
-    show_alloc_mem();
-    x = 0;
-    while (i > x) {
-        free(test[x]);
-        x ++;
-    }
-
-}
-
-
-void test(void) {
+void test_size_block(void) {
     size_t asked = 64;
 
     char *test = malloc(asked);
@@ -162,7 +121,7 @@ void    small_has_100_allocations(void) {
 
 
 void    large_has_one_allocation(void) {
-    write(1, "############ large_has_100_allocations ########\n", 48);
+    write(1, "############ large_has_one_allocation ########\n", 48);
     size_t length = 10;
     char *test[length];
 
@@ -182,14 +141,14 @@ void    large_has_one_allocation(void) {
 
 
 int main(void) {
-    // test_tiny();
-    // test_small();
-    // test_large();
-    // test_free();
+    test_tiny();
+    test_small();
+    test_large();
+    test_size_block();
 
-    tiny_has_100_allocations();
-    small_has_100_allocations();
-    large_has_one_allocation();
+    // tiny_has_100_allocations();
+    // small_has_100_allocations();
+    // large_has_one_allocation();
 
     return 0;
 }

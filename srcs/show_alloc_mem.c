@@ -69,8 +69,8 @@ static  size_t    compute_blocks_size_and_print_address(t_segment *segment, cons
             total += block->size;
             block = block->next;
         }       
-        ft_write("Used blocks: ");
-        ft_putnbr_fd(x, 1);
+        // ft_write("Used blocks: ");
+        // ft_putnbr_fd(x, 1);
         ft_write("\n");
         tmp = tmp->next;
     }
