@@ -22,11 +22,7 @@ void    ft_putnbr_base_fd(uint64_t n, size_t range, size_t max, int fd, char *ba
     if (max <= range)
         return;
     
-    if (n < 0) {
-        write(fd, "-", 1);
-        nbr = (uint64_t)(-n);
-    } else
-        nbr = (uint64_t)n;
+    nbr = (uint64_t)n;
 
     if (nbr >= base_len)
         ft_putnbr_base_fd((nbr / base_len), range + 1, max, fd, base);

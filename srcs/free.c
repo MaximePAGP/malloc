@@ -81,11 +81,11 @@ static  void    remove_segment_on_last_block(t_segment *segment) {
     if (segment->next)
         segment->next->prev = segment->prev;
 
-    munmap(segment, size);
-
     char *char_type = (segment->type == tiny) ? "TINY" : "SMALL"; 
 
     if (DEBUG_TRACE) print_remove_segment(char_type, segment->size);
+
+    munmap(segment, size);
 }
 
 
@@ -103,9 +103,9 @@ static  void    remove_large_segment(t_block *block) {
         get_zone()->large = NULL;
 
     size_t size = segment->size;
-    munmap(segment, size);
 
     if (DEBUG_TRACE) print_remove_segment("LARGE", segment->size);
+    munmap(segment, size);
 }
 
 

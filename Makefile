@@ -6,7 +6,7 @@ NAME			= libft_malloc_${HOSTTYPE}.so
 LINK			= libft_malloc.so
 
 
-DEBUG_TRACE		= 1
+DEBUG_TRACE		= 0
 
 CC				= cc
 
@@ -22,6 +22,7 @@ SRCS			= 	./srcs/malloc.c \
 					./srcs/ft_putbnr_base.c \
 					./srcs/ft_write.c \
 					./srcs/mutex.c \
+					./srcs/debug.c
 
 OBJS_DIR		= .objs
 

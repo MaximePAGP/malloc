@@ -18,6 +18,7 @@ void    split_block(t_block *block, size_t size);
 void    print_segment_informations(t_segment *seg);
 void    *align_address(void *ptr);
 void    ft_write(const char *str);
+void    show_alloc_mem_debug(void);
 
 bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
@@ -104,6 +105,7 @@ void    *malloc(size_t size) {
         result = manage_large(aligned_size);
         //print_segment_informations(get_zone()->large);
     }
+    if (DEBUG_TRACE) show_alloc_mem_debug();
     pthread_mutex_unlock(get_mutex());
     return (result);
 }
