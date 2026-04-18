@@ -14,27 +14,8 @@ void	ft_putnbr_fd(int n, int fd);
 t_zone  *get_zone(void);
 void    ft_write(const char *str);
 pthread_mutex_t *get_mutex(void);
+void    print_hexa_address(void *start, void *end);
 
-
-
-    void    print_hexa_address(void *start, void *end) {
-    char        *base = "0123456789ABCDEF";
-    size_t      lenght_display = 5;
-    uintptr_t   add_start = (uintptr_t)start;
-    uintptr_t   add_end = (uintptr_t)end;
-
-
-    if (!start) return;
-
-    ft_write("0x");
-    ft_putnbr_base_fd(add_start, 0, lenght_display ,1, base);
-    
-    if (!end) return;
-    
-    ft_write(" - ");
-    ft_write("0x");
-    ft_putnbr_base_fd(add_end, 0, lenght_display, 1, base);
-}
 
 
 static  void    print_bytes(size_t nb) {
@@ -73,7 +54,6 @@ static  size_t    compute_blocks_size_and_print_address(t_segment *segment, cons
         }       
         // ft_write("Used blocks: ");
         // ft_putnbr_fd(x, 1);
-        ft_write("\n");
         tmp = tmp->next;
     }
     

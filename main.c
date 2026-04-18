@@ -16,6 +16,9 @@ void    print_ptr_is_aligned(void *ptr) {
 
 void    show_alloc_mem(void);
 void    print_hexa_address(void *start, void *end);
+void    show_alloc_mem_ex(void);
+void    show_alloc_mem_debug(void);
+
 
 void test_tiny(void) {
     size_t  len = 11;    
@@ -184,14 +187,44 @@ void    test_coalescing(void) {
     char    *test[len];
 
     for (size_t i = 0; i < len; i++) {
-        test[i] = malloc(10);
+        test[i] = malloc(sizeof(char) * 64);
         print_ptr_is_aligned(test[i]);
     }
 
-    show_alloc_mem();
- 
+    show_alloc_mem_debug();
+
     for (size_t i = 0; i < len; i++) {
         if (i % 2 == 0) free(test[i]);
+    }
+
+    show_alloc_mem_debug();
+    free(test[3]);
+    show_alloc_mem_debug();
+    free(test[9]);
+    show_alloc_mem_debug();
+    free(test[5]);
+    show_alloc_mem_debug();
+    free(test[7]);
+    free(test[1]);
+}
+
+
+void    test_show_alloc_mem_ex(void) {
+    size_t len = 10;
+    int *test[len];
+
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(sizeof(int));
+        print_ptr_is_aligned(test[i]);
+
+        *test[i] = i;
+    }
+
+    show_alloc_mem_ex();
+
+    for (size_t i = 0; i < len; i++) {
+        if (i % 2 == 0)
+            free(test[i]);
     }
 
     free(test[3]);
@@ -200,6 +233,8 @@ void    test_coalescing(void) {
     free(test[7]);
     free(test[1]);
 }
+
+
 
 int main(void) {
     // test_tiny();
@@ -211,5 +246,6 @@ int main(void) {
     // small_has_100_allocations();
     // large_has_one_allocation();
     test_coalescing();
+    // test_show_alloc_mem_ex();
     return 0;
 }

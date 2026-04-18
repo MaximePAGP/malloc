@@ -60,7 +60,7 @@ static  void print_block_debug(t_block *block) {
     ft_write("\n");
 
     ft_write("USED      : ");
-    ft_putnbr_fd(block->is_used, 1);
+    ft_write(block->is_used ? "YES" : "NO");
     ft_write("\n");
 
     ft_write("PREV      : ");
@@ -106,8 +106,10 @@ static   void    debug_print_segments(t_segment *segment, const char *name) {
 
 
 void show_alloc_mem_debug(void) {
+    pthread_mutex_lock(get_mutex());
+    
     t_zone  *zone = get_zone();
-
+    
     ft_write("\n=========== FULL MEMORY DEBUG ===========\n\n");
 
     debug_print_segments(zone->tiny, "TINY");
@@ -115,4 +117,5 @@ void show_alloc_mem_debug(void) {
     debug_print_segments(zone->large, "LARGE");
 
     ft_write("========================================\n");
+    pthread_mutex_unlock(get_mutex());
 }
