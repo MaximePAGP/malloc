@@ -16,7 +16,7 @@ void    *realloc(void *ptr, size_t size) {
         return (NULL);
     }
 
-    t_block *block = (t_block *)(ptr - 1);
+    t_block *block = ((t_block *)ptr - 1);
 
     if (block->size >= size)    
         return (ptr);

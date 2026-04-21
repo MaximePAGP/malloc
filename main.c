@@ -236,6 +236,37 @@ void    test_show_alloc_mem_ex(void) {
 
 
 
+void    test_realloc(void) {
+    size_t  len = 10;
+    char    *test[len];
+    char    *template = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+
+    for (size_t i = 0; i < len; i++) {
+        test[i] = malloc(sizeof(char) * 64);
+        if (!test[i])
+            return;
+        print_ptr_is_aligned(test[i]);
+        strcpy(test[i], "coucou");
+    }
+
+    for (size_t i = 0; i < len; i++) {
+        if (i % 2 == 0) {
+            char *tmp = realloc(test[i], sizeof(char) * 128);
+            if (tmp) {
+                test[i] = tmp;
+                print_ptr_is_aligned(test[i]);
+                strcpy(test[i], template);
+            }
+        }
+    }
+    show_alloc_mem_debug();
+    for (size_t i = 0; i < len; i++) {
+        free(test[i]);
+    }
+    show_alloc_mem_debug();
+}
+
+
 int main(void) {
     // test_tiny();
     // test_small();
@@ -245,7 +276,8 @@ int main(void) {
     // tiny_has_100_allocations();
     // small_has_100_allocations();
     // large_has_one_allocation();
-    test_coalescing();
+    // test_coalescing();
+    test_realloc();
     // test_show_alloc_mem_ex();
     return 0;
 }

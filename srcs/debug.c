@@ -4,10 +4,11 @@
 #include <unistd.h>
 
 
-void    ft_write(const char *str);
-void	ft_putnbr_fd(int n, int fd);
-void    print_hexa_address(void *start, void *end);
-t_zone  *get_zone(void);
+void            ft_write(const char *str);
+void	        ft_putnbr_fd(int n, int fd);
+void            print_hexa_address(void *start, void *end);
+t_zone          *get_zone(void);
+pthread_mutex_t *get_mutex(void);
 
 
 
