@@ -136,12 +136,54 @@ void    count_segment_and_block(t_segment *segment) {
 }
 
 
+
+static  bool    ptr_is_valid(void *ptr) {
+    t_zone      *zone = get_zone();
+    t_block     *block = ((t_block *)ptr - 1);
+    t_segment   *seg;
+
+    seg = zone->tiny;
+    while (seg) {
+        uintptr_t start = (uintptr_t)seg;
+        uintptr_t end = (start + seg->size);
+        if ((uintptr_t) block >= start && (uintptr_t)block < end)
+            return (true);
+        seg = seg->next;
+    }
+
+    seg = zone->small;
+    while (seg) {
+        uintptr_t start = (uintptr_t)seg;
+        uintptr_t end = (start + seg->size);
+        if ((uintptr_t) block >= start && (uintptr_t)block < end)
+            return (true);
+        seg = seg->next;
+    }
+
+    seg = zone->large;
+    while (seg) {
+        uintptr_t start = (uintptr_t)seg;
+        uintptr_t end = (start + seg->size);
+        if ((uintptr_t) block >= start && (uintptr_t)block < end)
+            return (true);
+        seg = seg->next;
+    }
+
+    return (false);
+}
+
 void    free(void *ptr) {
     if (!ptr) return;
     pthread_mutex_lock(get_mutex());
+
+    if (!ptr_is_valid(ptr)) {
+        pthread_mutex_unlock(get_mutex());
+        return;
+    }
+    
     t_block     *block = ((t_block *)ptr - 1);
     t_segment   *segment = block->segment_link;
-
+    
     if (segment->type != large) {
         merge_block(block);
         remove_segment_on_last_block(segment);
@@ -151,4 +193,3 @@ void    free(void *ptr) {
     remove_large_segment(block);
     pthread_mutex_unlock(get_mutex());
 }
-
