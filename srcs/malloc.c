@@ -105,7 +105,7 @@ void    *malloc(size_t size) {
         result = manage_large(aligned_size);
         //print_segment_informations(get_zone()->large);
     }
-    if (DEBUG_TRACE) show_alloc_mem_debug();
+
     pthread_mutex_unlock(get_mutex());
     return (result);
 }
