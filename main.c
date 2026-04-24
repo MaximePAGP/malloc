@@ -71,11 +71,11 @@ void test_large(void) {
 
 
 void test_size_block(void) {
-    size_t asked = 64;
+    size_t asked = 63;
 
     char *test = malloc(asked);
     char *smallTest = malloc(asked + asked);
-    char *largeTest = malloc(asked*asked);
+    char *largeTest = malloc(asked * asked);
     
     show_alloc_mem();
     print_hexa_address(test, test + asked);
@@ -271,13 +271,13 @@ int main(void) {
     // test_tiny();
     // test_small();
     // test_large();
-    // test_size_block();
+    test_size_block();
     // test_threads();
     // tiny_has_100_allocations();
     // small_has_100_allocations();
     // large_has_one_allocation();
     // test_coalescing();
-    test_realloc();
+    // test_realloc();
     // test_show_alloc_mem_ex();
     return 0;
 }

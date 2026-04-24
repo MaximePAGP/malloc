@@ -24,11 +24,11 @@ bool    can_split(t_block *block, size_t size);
 bool    can_fill(t_block *block, size_t size);
 void	ft_putnbr_fd(int n, int fd);
 
-static  void    *manage_tiny(size_t size) {
+static  void    *manage_tiny(size_t aligned_size, size_t asked_size) {
     t_block *block = NULL;
     t_zone  *zone = get_zone();
 
-    block = find_valid_block(zone->tiny, size);
+    block = find_valid_block(zone->tiny, aligned_size);
     if (!zone->tiny || !block) {
         add_new_segment(TINY);
         block = get_unused_block(get_zone()->tiny);
@@ -37,20 +37,21 @@ static  void    *manage_tiny(size_t size) {
     if (!block)
         return (NULL);
 
-    if (can_split(block, size))
-        split_block(block, size);
+    if (can_split(block, aligned_size))
+        split_block(block, aligned_size);
     
+    block->asked_size = asked_size;
     block->is_used = true;
 
     return (block + 1);
 }
 
 
-static  void    *manage_small(size_t size) {
+static  void    *manage_small(size_t aligned_size, size_t asked_size) {
     t_block *block = NULL;
     t_zone  *zone = get_zone();
 
-    block = find_valid_block(zone->small, size);
+    block = find_valid_block(zone->small, aligned_size);
 
     if (!zone->small || !block) {
         add_new_segment(SMALL);
@@ -60,18 +61,19 @@ static  void    *manage_small(size_t size) {
     if (!block)
         return (NULL);
 
-    if (can_split(block, size))
-        split_block(block, size);
+    if (can_split(block, aligned_size))
+        split_block(block, aligned_size);
 
+    block->asked_size = asked_size;
     block->is_used = true;
 
     return (block + 1);
 }
 
 
-static  void    *manage_large(size_t size) {
+static  void    *manage_large(size_t aligned_size, size_t asked_size) {
     t_zone      *zone = get_zone();
-    t_segment   *seg = create_large_segment(size);
+    t_segment   *seg = create_large_segment(aligned_size);
 
     if (!seg)
         return (NULL);
@@ -86,6 +88,7 @@ static  void    *manage_large(size_t size) {
 
     t_block *block = seg->blocks;
     block->is_used = true;
+    block->asked_size = asked_size;
 
     return (block + 1);
 }
@@ -96,13 +99,13 @@ void    *malloc(size_t size) {
     size_t  aligned_size = align_size(size);
     
     if (IS_TINY(aligned_size)) {
-        result = manage_tiny(aligned_size);
+        result = manage_tiny(aligned_size, size);
         // print_segment_informations(get_zone()->tiny);
     } else if (IS_SMALL(aligned_size)) {
-        result = manage_small(aligned_size);
+        result = manage_small(aligned_size, size);
         // print_segment_informations(get_zone()->small);
     } else if (IS_LARGE(aligned_size)) {
-        result = manage_large(aligned_size);
+        result = manage_large(aligned_size, size);
         //print_segment_informations(get_zone()->large);
     }
 

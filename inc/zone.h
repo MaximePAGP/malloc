@@ -12,6 +12,7 @@ typedef struct s_block t_block;
 
 typedef struct s_block {
     size_t          size;
+    size_t          asked_size;
     bool            is_used;
     t_segment       *segment_link;
     struct s_block  *next;

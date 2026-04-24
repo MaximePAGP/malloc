@@ -60,6 +60,10 @@ static  void print_block_debug(t_block *block) {
     ft_putnbr_fd(block->size, 1);
     ft_write("\n");
 
+    ft_write("ASKED SIZE: ");
+    ft_putnbr_fd(block->asked_size, 1);
+    ft_write("\n");
+
     ft_write("USED      : ");
     ft_write(block->is_used ? "YES" : "NO");
     ft_write("\n");

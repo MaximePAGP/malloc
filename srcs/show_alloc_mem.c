@@ -48,8 +48,8 @@ static  size_t    compute_blocks_size_and_print_address(t_segment *segment, cons
             void *end = (void *)((char *)start + block->size);
             
             print_hexa_address(start, end);
-            print_bytes(block->size);
-            total += block->size;
+            print_bytes(block->asked_size);
+            total += block->asked_size;
             block = block->next;
         }       
         // ft_write("Used blocks: ");

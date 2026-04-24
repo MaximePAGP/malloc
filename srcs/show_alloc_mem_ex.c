@@ -90,12 +90,12 @@ static  size_t  compute_blocks_size_and_print_address_ex(t_segment *segment, con
                 void *end = (void *)((char *)start + block->size);
 
                 print_hexa_address(start, end);
-                print_bytes(block->size);
+                print_bytes(block->asked_size);
 
                 size_t dump_size = block->size > 128 ? 128 : block->size;
                 print_hex_dump(start, dump_size);
 
-                total += block->size;
+                total += block->asked_size;
             }
             block = block->next;
         }
