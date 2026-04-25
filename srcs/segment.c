@@ -16,8 +16,16 @@ void    print_segment_type(const char *type, size_t size);
 t_segment   *create_new_segment(size_t type) {
     t_segment   *seg = NULL;
     int         page_size = getpagesize();
-    size_t      seg_size = (type + sizeof(t_block) + sizeof(t_segment)) * 100;
-    size_t      rounds_size = (((seg_size + page_size - 1) / page_size) * page_size);
+    size_t      seg_size;
+
+    if (type == TINY)
+        seg_size = page_size * 4;
+    else if (type == SMALL)
+        seg_size = page_size * 265;
+    else
+        seg_size = type + sizeof(t_block) + sizeof(t_segment);
+
+    size_t  rounds_size = (((seg_size + page_size - 1) / page_size) * page_size);
 
     seg = mmap(NULL, rounds_size,
         PROT_READ | PROT_WRITE,
@@ -40,7 +48,6 @@ t_segment   *create_new_segment(size_t type) {
     block->is_used = false;
     block->next = NULL;
     block->prev = NULL;
-    block->segment_link = seg;
 
     seg->blocks = block;
     return (seg);
@@ -102,7 +109,6 @@ t_segment   *create_large_segment(size_t size) {
     block->is_used = true;
     block->next = NULL;
     block->prev = NULL;
-    block->segment_link = seg;
 
     seg->blocks = block;
 

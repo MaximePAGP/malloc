@@ -6,11 +6,11 @@
     #endif 
 
     #ifndef TINY
-        #define TINY  64
+        #define TINY  128
     #endif
 
     #ifndef SMALL
-        #define SMALL  512
+        #define SMALL  1048
     #endif
 
     #define IS_TINY(size) ((size) > 0 && (size) <= TINY)
