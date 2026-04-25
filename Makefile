@@ -6,7 +6,7 @@ NAME			= libft_malloc_${HOSTTYPE}.so
 LINK			= libft_malloc.so
 
 
-DEBUG_TRACE		= 1
+DEBUG_TRACE		= 0
 
 CC				= cc
 
@@ -39,7 +39,7 @@ $(OBJS_DIR)/%.o: %.c Makefile
 			${CC} ${CFLAGS} -c $< -o $@
 
 ${NAME}:	${OBJS}
-			$(CC) -shared $(OBJS) -o $(NAME)
+			$(CC) -shared $(OBJS) -o $(NAME) -Wl,--version-script=version.script
 			ln -sf $(NAME) $(LINK)
 
 -include ${DEPS}

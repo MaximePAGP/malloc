@@ -1,0 +1,11 @@
+{
+  global:
+    malloc;
+    free;
+    realloc;
+    show_alloc_mem_ex;
+    show_alloc_mem;
+    show_alloc_mem_debug;
+  local:
+    *;
+};
