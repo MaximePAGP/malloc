@@ -14,7 +14,6 @@ typedef struct s_block {
     size_t          size;
     size_t          asked_size;
     bool            is_used;
-    t_segment       *segment_link;
     struct s_block  *next;
     struct s_block  *prev;
 } __attribute__((aligned(16))) t_block;
@@ -34,7 +33,6 @@ typedef struct s_zone {
     t_segment       *large;
 } t_zone;
 
-extern t_zone zone;
 extern pthread_mutex_t mutex;
 
 

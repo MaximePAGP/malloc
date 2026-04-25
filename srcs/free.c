@@ -93,6 +93,11 @@ static  void    remove_segment_on_last_block(t_segment *segment) {
     if (!segment || !is_segment_empty(segment))
         return;
 
+    if (segment->type == tiny && !segment->next && !segment->prev)
+        return;
+    if (segment->type == small && !segment->next && !segment->prev)
+        return;
+
     t_zone *zone = get_zone();
 
     size_t size = segment->size;
